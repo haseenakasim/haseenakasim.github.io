@@ -1603,9 +1603,12 @@ code {
 .highlight {
   overflow-x: auto;
   margin: 1rem 0;
-  padding: 10px 15px;
+  padding: 12px 16px;
+  border: 1px solid #e1e4e8;
+  border-left: 4px solid #2bbc8a;
   border-radius: 4px;
-  background: #fafafa;
+  background: #f4f6f8;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   font-family: "Menlo", "Meslo LG", monospace;
   -webkit-border-radius: 4px;
 }
@@ -1656,6 +1659,16 @@ code {
 }
 .highlight table {
   width: auto;
+  margin: 0;
+  border: none;
+}
+.highlight td {
+  padding: 0;
+  border: none;
+  border-bottom: none;
+}
+.highlight td:not(:last-child) {
+  border-right: none;
 }
 .highlight td.gutter {
   text-align: right;
