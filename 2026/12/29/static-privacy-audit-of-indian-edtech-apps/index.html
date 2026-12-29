@@ -14,7 +14,7 @@
 <meta property="og:description" content="I have chosen two Indian edtech applications for static analysis: one is a government-owned app called DIKSHA, and the other is a private app called Physics Wallah. This analysis is part of my researc">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-29T08:26:00.000Z">
-<meta property="article:modified_time" content="2026-12-29T08:34:46.735Z">
+<meta property="article:modified_time" content="2026-12-29T09:32:35.337Z">
 <meta property="article:author" content="Haseena Kasim">
 <meta property="article:tag" content="edtech">
 <meta property="article:tag" content="privacy">
@@ -50,7 +50,7 @@
 
 
     <!-- styles -->
-    <link rel="stylesheet" href="/css/style.css?v=1798534527678">
+    <link rel="stylesheet" href="/css/style.css?v=1798537010093">
     <!-- persian styles -->
     
     <!-- rss -->
@@ -117,7 +117,7 @@
     
     
       <div id="toc">
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Technical-Workflow-Commands"><span class="toc-number">1.</span> <span class="toc-text">Technical Workflow &amp; Commands</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Static-Analysis-Output"><span class="toc-number">1.</span> <span class="toc-text">Static Analysis Output</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Technical-Workflow-Commands"><span class="toc-number">2.</span> <span class="toc-text">Technical Workflow &amp; Commands</span></a></li></ol>
       </div>
     
   </span>
@@ -171,9 +171,69 @@
     
     <p>I have chosen two Indian edtech applications for static analysis: one is a government-owned app called DIKSHA, and the other is a private app called Physics Wallah. This analysis is part of my research paper, <em>“Datafication and the Foreclosure of Possibility: Algorithmic Governance of Childhood in Indian EdTech.”</em></p>
 <p>These are two prominent apps in the Indian edtech industry. This study aims to examine the trackers and permissions in these apps. Because this is a static analysis, I have not observed either app actively transmitting a child’s data. This static audit focuses on data governance, profiling architecture, and legal transparency, not the lived classroom experience of the child. In the beginning, I planned to analyze the Exodus Privacy reports for these two apps that are already available on their website. However, I later decided to obtain the latest versions of both apps because the Exodus reports for both Physics Wallah and DIKSHA were last updated in 2024.</p>
-<p>The APK file for DIKSHA was downloaded from <a target="_blank" rel="noopener" href="https://www.apkmirror.com/">https://www.apkmirror.com/</a> on December 29, 2026, and the Physics Wallah APK was downloaded from <a target="_blank" rel="noopener" href="https://en.aptoide.com/">https://en.aptoide.com/</a> on December 29, 2026. The DIKSHA APK was updated on October 6, 2026 (version 6.1.38), and the Physics Wallah APK was updated on December 26, 2026 (version 15.64.03).</p>
+<p>To avoid relying on third-party APK websites, I installed both apps directly from the Google Play Store on an Android device and pulled their official <code>base.apk</code> files using <code>adb</code> on December 29, 2026: <strong>DIKSHA</strong> (<code>in.gov.diksha.app</code>, version <code>6.1.40</code>, code <code>414</code>) and <strong>Physics Wallah &#x2F; PW</strong> (<code>xyz.penpencil.physicswala</code>, version <code>15.64.03</code>, code <code>156403</code>).</p>
+<h2 id="Static-Analysis-Output"><a href="#Static-Analysis-Output" class="headerlink" title="Static Analysis Output"></a>Static Analysis Output</h2><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>DIKSHA</th>
+<th>Physics Wallah (PW)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Package</td>
+<td><code>in.gov.diksha.app</code></td>
+<td><code>xyz.penpencil.physicswala</code></td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Government-owned</td>
+<td>Private</td>
+</tr>
+<tr>
+<td>Version</td>
+<td><code>6.1.40</code> (<code>414</code>)</td>
+<td><code>15.64.03</code> (<code>156403</code>)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Google Play (<code>adb pull</code> <code>base.apk</code>)</td>
+<td>Google Play (<code>adb pull</code> <code>base.apk</code>)</td>
+</tr>
+<tr>
+<td>Trackers detected</td>
+<td><strong>2</strong></td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Permissions declared</td>
+<td><strong>19</strong></td>
+<td><strong>45</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Checksums (SHA-256)</strong></p>
+<ul>
+<li><strong>DIKSHA (<code>diksha.apk</code>):</strong> <code>682de49cdca1ab850d13267a8c9d3cc7bbe62114f729a40c2b228d67801df110</code></li>
+<li><strong>Physics Wallah (<code>physics-wallah.apk</code>):</strong> <code>e2ebff5eb7f630f821a195c249b7b9b7aa1b4aadfc490c51aa6b3509eef02b65</code></li>
+</ul>
+<p><strong>Trackers detected</strong></p>
+<ul>
+<li><strong>DIKSHA (2):</strong> Google CrashLytics (<code>27</code>), Google Firebase Analytics (<code>49</code>)</li>
+<li><strong>Physics Wallah (5):</strong> AppsFlyer (<code>12</code>), Google CrashLytics (<code>27</code>), Google Firebase Analytics (<code>49</code>), MoEngage (<code>268</code>), Sentry (<code>447</code>)</li>
+</ul>
+<p><strong>Permissions summary</strong></p>
+<p>Both apps declare standard permissions such as internet access, network state, notifications, camera, microphone (<code>RECORD_AUDIO</code>), vibration, wake lock, foreground service, and storage access.</p>
+<p>In addition, <strong>Physics Wallah</strong> declares 26 more permissions than DIKSHA (45 vs. 19), including:</p>
+<ul>
+<li><strong>Location:</strong> <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_MEDIA_LOCATION</code></li>
+<li><strong>Contacts &amp; Accounts:</strong> <code>READ_CONTACTS</code>, <code>WRITE_CONTACTS</code>, <code>GET_ACCOUNTS</code></li>
+<li><strong>Phone &amp; Advertising Identity:</strong> <code>READ_PHONE_STATE</code>, <code>READ_BASIC_PHONE_STATE</code>, <code>CALL_PHONE</code>, <code>com.google.android.gms.permission.AD_ID</code>, <code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, <code>com.truecaller.permission.sdk.internal.read_account_state</code></li>
+<li><strong>Hardware &amp; Sensors:</strong> <code>BLUETOOTH</code>, <code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>, <code>NFC</code>, <code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code></li>
+<li><strong>Other:</strong> <code>SCHEDULE_EXACT_ALARM</code>, <code>com.samsung.android.mapsagent.permission.READ_APP_INFO</code></li>
+</ul>
+<p><em>(Note: Both Play Store installs use split APKs. The analysis above ran on each app’s <code>base.apk</code>, which holds the core application manifest, permissions, and tracker SDKs.)</em></p>
 <h2 id="Technical-Workflow-Commands"><a href="#Technical-Workflow-Commands" class="headerlink" title="Technical Workflow &amp; Commands"></a>Technical Workflow &amp; Commands</h2><p>Below are the commands I used to run the static analysis on NixOS, along with a short explanation of why each step was needed.</p>
-<p>I created separate folders for the downloaded APK files (<code>apks/</code>) and the generated JSON reports (<code>reports/</code>) to keep the binaries and outputs organized.</p>
+<p>I created separate folders for the pulled APK files (<code>apks/</code>) and the generated JSON reports (<code>reports/</code>) to keep the binaries and outputs organized.</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/edtech-static-audit/apks ~/edtech-static-audit/reports</span><br><span class="line"><span class="built_in">cd</span> ~/edtech-static-audit</span><br></pre></td></tr></table></figure>
 
 <p>I excluded <code>apks/</code>, <code>venv/</code>, and <code>__pycache__/</code> so that copyrighted APK binaries, local Python environments, and cache files are not uploaded to GitHub.</p>
@@ -194,12 +254,15 @@
 <p>I checked that <code>exodus_analyze.py</code> loads properly and displays its command-line options.</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python3 exodus_analyze.py --<span class="built_in">help</span></span><br></pre></td></tr></table></figure>
 
-<p>I ran <code>exodus_analyze.py</code> with <code>-j</code> (JSON output) and <code>-o</code> (output file path) to save the detected trackers, permissions, and app metadata into <code>reports/</code>. Using shell variables avoids path expansion issues with <code>~</code> inside quotes and keeps the command short.</p>
-<p>For DIKSHA:</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">R=~/edtech-static-audit/reports/diksha_report.json</span><br><span class="line">A=(~/edtech-static-audit/apks/in.gov.diksha*.apk)</span><br><span class="line">python3 exodus_analyze.py -j -o <span class="string">&quot;<span class="variable">$R</span>&quot;</span> <span class="string">&quot;<span class="variable">$&#123;A[0]&#125;</span>&quot;</span></span><br></pre></td></tr></table></figure>
+<p>I pulled the official Google Play <code>base.apk</code> for each app using <code>adb</code> (with USB debugging temporarily enabled on the phone) so both samples come directly from Google Play.</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">adb shell pm path in.gov.diksha.app</span><br><span class="line">adb pull /path/to/base.apk ~/edtech-static-audit/apks/diksha.apk</span><br><span class="line"></span><br><span class="line">adb shell pm path xyz.penpencil.physicswala</span><br><span class="line">adb pull /path/to/base.apk ~/edtech-static-audit/apks/physics-wallah.apk</span><br></pre></td></tr></table></figure>
 
-<p>For Physics Wallah (same pattern):</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">R=~/edtech-static-audit/reports/pw_report.json</span><br><span class="line">A=(~/edtech-static-audit/apks/physics-wallah*.apk)</span><br><span class="line">python3 exodus_analyze.py -j -o <span class="string">&quot;<span class="variable">$R</span>&quot;</span> <span class="string">&quot;<span class="variable">$&#123;A[0]&#125;</span>&quot;</span></span><br></pre></td></tr></table></figure>
+<p>I ran <code>exodus_analyze.py</code> with <code>-j</code> (JSON output) and <code>-o</code> (output file path) to save the detected trackers, permissions, and app metadata into <code>reports/</code>.</p>
+<p>For DIKSHA:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">R=~/edtech-static-audit/reports/diksha_report.json</span><br><span class="line">A=~/edtech-static-audit/apks/diksha.apk</span><br><span class="line">python3 exodus_analyze.py -j -o <span class="string">&quot;<span class="variable">$R</span>&quot;</span> <span class="string">&quot;<span class="variable">$A</span>&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>For Physics Wallah:</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">R=~/edtech-static-audit/reports/pw_report.json</span><br><span class="line">A=~/edtech-static-audit/apks/physics-wallah.apk</span><br><span class="line">python3 exodus_analyze.py -j -o <span class="string">&quot;<span class="variable">$R</span>&quot;</span> <span class="string">&quot;<span class="variable">$A</span>&quot;</span></span><br></pre></td></tr></table></figure>
 
   </div>
 </article>
@@ -229,7 +292,7 @@
     
     
       <div id="toc-footer" style="display: none">
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Technical-Workflow-Commands"><span class="toc-number">1.</span> <span class="toc-text">Technical Workflow &amp; Commands</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Static-Analysis-Output"><span class="toc-number">1.</span> <span class="toc-text">Static Analysis Output</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Technical-Workflow-Commands"><span class="toc-number">2.</span> <span class="toc-text">Technical Workflow &amp; Commands</span></a></li></ol>
       </div>
     
 
