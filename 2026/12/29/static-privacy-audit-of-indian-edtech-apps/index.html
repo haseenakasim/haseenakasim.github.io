@@ -6,20 +6,19 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-    <meta name="description" content="I have chosen two Indian edtech applications for static analysis: one is a government-owned app called DIKSHA, and the other is a private app called Physics Wallah. This analysis is part of my researc">
+    <meta name="description" content="This static privacy audit of two Indian apps was done as part of my research paper, “Datafication and the Foreclosure of Possibility: Algorithmic Governance of Childhood in Indian EdTech.” I wanted to">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Static Privacy Audit of Indian EdTech Apps">
 <meta property="og:url" content="http://haseenakasim.github.io/2026/12/29/static-privacy-audit-of-indian-edtech-apps/index.html">
 <meta property="og:site_name" content="Haseena Kasim">
-<meta property="og:description" content="I have chosen two Indian edtech applications for static analysis: one is a government-owned app called DIKSHA, and the other is a private app called Physics Wallah. This analysis is part of my researc">
+<meta property="og:description" content="This static privacy audit of two Indian apps was done as part of my research paper, “Datafication and the Foreclosure of Possibility: Algorithmic Governance of Childhood in Indian EdTech.” I wanted to">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-29T08:26:00.000Z">
-<meta property="article:modified_time" content="2026-12-29T09:32:35.337Z">
+<meta property="article:modified_time" content="2026-12-31T05:49:00.988Z">
 <meta property="article:author" content="Haseena Kasim">
 <meta property="article:tag" content="edtech">
 <meta property="article:tag" content="privacy">
 <meta property="article:tag" content="static-analysis">
-<meta property="article:tag" content="nixos">
 <meta property="article:tag" content="exodus-privacy">
 <meta name="twitter:card" content="summary">
     
@@ -50,7 +49,7 @@
 
 
     <!-- styles -->
-    <link rel="stylesheet" href="/css/style.css?v=1798537010093">
+    <link rel="stylesheet" href="/css/style.css?v=1798696203143">
     <!-- persian styles -->
     
     <!-- rss -->
@@ -159,7 +158,7 @@
       
     <div class="article-tag">
         <i class="fa-solid fa-tag"></i>
-        <a class="p-category" href="/tags/edtech/" rel="tag">edtech</a>, <a class="p-category" href="/tags/exodus-privacy/" rel="tag">exodus-privacy</a>, <a class="p-category" href="/tags/nixos/" rel="tag">nixos</a>, <a class="p-category" href="/tags/privacy/" rel="tag">privacy</a>, <a class="p-category" href="/tags/static-analysis/" rel="tag">static-analysis</a>
+        <a class="p-category" href="/tags/edtech/" rel="tag">edtech</a>, <a class="p-category" href="/tags/exodus-privacy/" rel="tag">exodus-privacy</a>, <a class="p-category" href="/tags/privacy/" rel="tag">privacy</a>, <a class="p-category" href="/tags/static-analysis/" rel="tag">static-analysis</a>
     </div>
 
 
@@ -169,9 +168,11 @@
 
   <div class="content e-content" itemprop="articleBody">
     
-    <p>I have chosen two Indian edtech applications for static analysis: one is a government-owned app called DIKSHA, and the other is a private app called Physics Wallah. This analysis is part of my research paper, <em>“Datafication and the Foreclosure of Possibility: Algorithmic Governance of Childhood in Indian EdTech.”</em></p>
-<p>These are two prominent apps in the Indian edtech industry. This study aims to examine the trackers and permissions in these apps. Because this is a static analysis, I have not observed either app actively transmitting a child’s data. This static audit focuses on data governance, profiling architecture, and legal transparency, not the lived classroom experience of the child. In the beginning, I planned to analyze the Exodus Privacy reports for these two apps that are already available on their website. However, I later decided to obtain the latest versions of both apps because the Exodus reports for both Physics Wallah and DIKSHA were last updated in 2024.</p>
-<p>To avoid relying on third-party APK websites, I installed both apps directly from the Google Play Store on an Android device and pulled their official <code>base.apk</code> files using <code>adb</code> on December 29, 2026: <strong>DIKSHA</strong> (<code>in.gov.diksha.app</code>, version <code>6.1.40</code>, code <code>414</code>) and <strong>Physics Wallah &#x2F; PW</strong> (<code>xyz.penpencil.physicswala</code>, version <code>15.64.03</code>, code <code>156403</code>).</p>
+    <p>This static privacy audit of two Indian apps was done as part of my research paper, <em>“Datafication and the Foreclosure of Possibility: Algorithmic Governance of Childhood in Indian EdTech.”</em> I wanted to check how datafied educational technologies reshape children’s possible futures in India. So I started by looking at what these apps, such as DIKSHA and Physics Wallah, are tracking and what permissions they ask for to access them. </p>
+<p>Once I got the list of trackers and permissions, I cross-checked it with the Google Play Data Safety section and each app’s privacy policy: does the policy list out third-party trackers, or does it explain why the app needs these permissions? I also checked whether these trackers contain anything related to behavioral profiling. For example, I have seen in another study of mine that some apps ask for permission to know what other apps are being used and for how long, which is not actually needed for the basic functioning of the application.</p>
+<p>This is a static analysis, so I have not observed either app actively transmitting a child’s data. It just helps show what an app is built to do, and we have no idea what these apps actively send over the internet during live use.</p>
+<p>In the beginning, I planned to analyze the Exodus Privacy reports for these two apps that are already available on their website. However, I later decided to obtain the latest versions of both apps because the Exodus reports for both Physics Wallah and DIKSHA were last updated in 2024.</p>
+<p>Instead of trusting third-party APK websites, I installed both apps directly from the Google Play Store on an Android device and pulled their official <code>base.apk</code> files using <code>adb</code> on December 29, 2026: <strong>DIKSHA</strong> (<code>in.gov.diksha.app</code>, version <code>6.1.40</code>, code <code>414</code>) and <strong>Physics Wallah &#x2F; PW</strong> (<code>xyz.penpencil.physicswala</code>, version <code>15.64.03</code>, code <code>156403</code>).</p>
 <h2 id="Static-Analysis-Output"><a href="#Static-Analysis-Output" class="headerlink" title="Static Analysis Output"></a>Static Analysis Output</h2><table>
 <thead>
 <tr>
@@ -236,13 +237,10 @@
 <p>I created separate folders for the pulled APK files (<code>apks/</code>) and the generated JSON reports (<code>reports/</code>) to keep the binaries and outputs organized.</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/edtech-static-audit/apks ~/edtech-static-audit/reports</span><br><span class="line"><span class="built_in">cd</span> ~/edtech-static-audit</span><br></pre></td></tr></table></figure>
 
-<p>I excluded <code>apks/</code>, <code>venv/</code>, and <code>__pycache__/</code> so that copyrighted APK binaries, local Python environments, and cache files are not uploaded to GitHub.</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">cat</span> &lt;&lt; <span class="string">&#x27;EOF&#x27;</span> &gt; .gitignore</span><br><span class="line">apks/</span><br><span class="line">venv/</span><br><span class="line">__pycache__/</span><br><span class="line">EOF</span><br></pre></td></tr></table></figure>
-
 <p>I cloned the official Exodus Privacy static analysis tool into my home directory to keep it separate from my audit repository.</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">cd</span> ~</span><br><span class="line">git <span class="built_in">clone</span> https://github.com/Exodus-Privacy/exodus-standalone.git</span><br></pre></td></tr></table></figure>
 
-<p>Because I am running this audit on NixOS (which uses Nix instead of <code>apt-get</code>), I initially used a temporary <code>nix-shell</code> to load Python 3, <code>virtualenv</code>, pre-built Pillow, and <code>android-tools</code>. However, <code>exodus-standalone</code> also requires <code>dexdump</code> (from Android SDK build-tools) to inspect the APK bytecode, and <code>android-tools</code> does not include it. I added a <code>shell.nix</code> file in <code>~/edtech-static-audit</code> that provides Android build-tools <code>34.0.0</code> and puts <code>dexdump</code> on <code>PATH</code>, while keeping the same Python packages.</p>
+<p>I used a temporary <code>nix-shell</code> to load Python 3, <code>virtualenv</code>, pre-built Pillow, and <code>android-tools</code>. However, <code>exodus-standalone</code> also requires <code>dexdump</code> (from Android SDK build-tools) to inspect the APK bytecode, and <code>android-tools</code> does not include it. I added a <code>shell.nix</code> file in <code>~/edtech-static-audit</code> that provides Android build-tools <code>34.0.0</code>.</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">cd</span> ~/edtech-static-audit</span><br><span class="line">nix-shell</span><br></pre></td></tr></table></figure>
 
 <p>I created an isolated virtual environment with <code>--system-site-packages</code> so it could reuse the pre-built Pillow package from Nix instead of trying to compile it from source.</p>
