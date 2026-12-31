@@ -14,7 +14,7 @@
 <meta property="og:description" content="This static privacy audit of two Indian apps was done as part of my research paper, “Datafication and the Foreclosure of Possibility: Algorithmic Governance of Childhood in Indian EdTech.” I wanted to">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-29T08:26:00.000Z">
-<meta property="article:modified_time" content="2026-12-31T05:49:00.988Z">
+<meta property="article:modified_time" content="2026-12-31T06:05:47.964Z">
 <meta property="article:author" content="Haseena Kasim">
 <meta property="article:tag" content="edtech">
 <meta property="article:tag" content="privacy">
@@ -49,7 +49,7 @@
 
 
     <!-- styles -->
-    <link rel="stylesheet" href="/css/style.css?v=1798696203143">
+    <link rel="stylesheet" href="/css/style.css?v=1798697326452">
     <!-- persian styles -->
     
     <!-- rss -->
@@ -169,7 +169,7 @@
   <div class="content e-content" itemprop="articleBody">
     
     <p>This static privacy audit of two Indian apps was done as part of my research paper, <em>“Datafication and the Foreclosure of Possibility: Algorithmic Governance of Childhood in Indian EdTech.”</em> I wanted to check how datafied educational technologies reshape children’s possible futures in India. So I started by looking at what these apps, such as DIKSHA and Physics Wallah, are tracking and what permissions they ask for to access them. </p>
-<p>Once I got the list of trackers and permissions, I cross-checked it with the Google Play Data Safety section and each app’s privacy policy: does the policy list out third-party trackers, or does it explain why the app needs these permissions? I also checked whether these trackers contain anything related to behavioral profiling. For example, I have seen in another study of mine that some apps ask for permission to know what other apps are being used and for how long, which is not actually needed for the basic functioning of the application.</p>
+<p>Once I got the list of trackers and permissions, I cross-checked it with the Google Play Data Safety section and each app’s privacy policy: does the policy list out third-party trackers, or does it explain why the app needs these permissions? I also checked whether these trackers contain anything related to behavioral profiling.I have seen in another study of mine that some apps ask for permission to know what other apps are being used and for how long, which is not actually needed for the basic functioning of the application.</p>
 <p>This is a static analysis, so I have not observed either app actively transmitting a child’s data. It just helps show what an app is built to do, and we have no idea what these apps actively send over the internet during live use.</p>
 <p>In the beginning, I planned to analyze the Exodus Privacy reports for these two apps that are already available on their website. However, I later decided to obtain the latest versions of both apps because the Exodus reports for both Physics Wallah and DIKSHA were last updated in 2024.</p>
 <p>Instead of trusting third-party APK websites, I installed both apps directly from the Google Play Store on an Android device and pulled their official <code>base.apk</code> files using <code>adb</code> on December 29, 2026: <strong>DIKSHA</strong> (<code>in.gov.diksha.app</code>, version <code>6.1.40</code>, code <code>414</code>) and <strong>Physics Wallah &#x2F; PW</strong> (<code>xyz.penpencil.physicswala</code>, version <code>15.64.03</code>, code <code>156403</code>).</p>
